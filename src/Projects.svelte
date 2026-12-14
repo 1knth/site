@@ -13,8 +13,7 @@
     style:width="{frame.width}px"
     style:height="{frame.height}px"
     style:--accent={project.folder.accent}
-    in:fade={{ duration: 250 }}
-    out:fade={{ duration: 250 }}
+    transition:fade={{ duration: 250 }}
   >
     <nav class="bar">
       <button class="back" onclick={() => go('#/projects')}>← projects</button>
@@ -115,8 +114,7 @@
   }
 
   .mark {
-    display: grid;
-    place-items: center;
+    display: block;
     width: 4.5rem;
     height: 4.5rem;
     border-radius: 1rem;

@@ -6,7 +6,7 @@
   let route = $state(location.hash)
   const projectSlug = $derived(route.startsWith('#/projects/') ? route.slice('#/projects/'.length) : null)
   const projectsOpen = $derived(route.startsWith('#/projects'))
-  const project = $derived(projectSlug ? (projectsBySlug[projectSlug] ?? null) : null)
+  const project = $derived(projectsBySlug[projectSlug])
   let landing = $state()
   let drop = $state()
   let camera = $state({ x: 0, y: 0 })
@@ -24,14 +24,13 @@
 
   $effect(() => {
     if (!drop) return
-    const open = project
     const place = () => {
       const rem = parseFloat(getComputedStyle(document.documentElement).fontSize)
       const tree = offset(drop)
       const origin = offset(landing)
       const room = innerHeight - drop.offsetHeight
       const y = tree.y - scrollY + (room > 4 * rem ? -room / 2 : -2 * rem)
-      if (!open) {
+      if (!project) {
         camera = { x: 0, y }
         return
       }
@@ -41,11 +40,12 @@
       const copy = drop.closest('.copy')
       const photo = landing.querySelector('.photo')
       const photoRight = offset(photo).x + photo.offsetWidth
-      const beside = photoRight <= offset(copy).x
-      const pageLeft = offset(copy).x + copy.offsetWidth + (beside ? 3 : 4) * rem
+      const copyLeft = offset(copy).x
+      const beside = photoRight <= copyLeft
+      const pageLeft = copyLeft + copy.offsetWidth + (beside ? 3 : 4) * rem
       const minWidth = Math.min((beside ? 24 : 40) * rem, innerWidth - 2 * side)
-      const peek = beside ? photoRight - innerWidth * 0.06 : tree.x - 2 * rem
-      const x = wide ? Math.max(Math.min(peek, tree.x - 2 * rem), pageLeft + minWidth + side - innerWidth) : pageLeft - side
+      const anchor = beside ? photoRight - innerWidth * 0.06 : tree.x - 2 * rem
+      const x = wide ? Math.max(anchor, pageLeft + minWidth + side - innerWidth) : pageLeft - side
       camera = { x, y }
       frame = {
         left: pageLeft - origin.x,
@@ -88,30 +88,7 @@
       window.removeEventListener('hashchange', sync)
     }
   })
-
-  const personJsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'Person',
-    name: 'Kenneth Yang',
-    url: 'https://knthyang.xyz',
-    image: 'https://knthyang.xyz/me.jpeg',
-    sameAs: [
-      'https://github.com/1knth',
-      'https://open.spotify.com/user/31q3fbmkgoh52x3k7ku2tvrrmqwq'
-    ]
-  }
 </script>
-
-<svelte:head>
-  <title>knthyang.xyz</title>
-  <meta name="description" content="projects, about me" />
-  <meta property="og:title" content="Kenneth" />
-  <meta property="og:description" content="Kenneth Yang — personal website, projects, music, and links." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://knthyang.xyz" />
-  <meta property="og:image" content="https://knthyang.xyz/me.jpeg" />
-  {@html `<script type="application/ld+json">${JSON.stringify(personJsonLd)}</script>`}
-</svelte:head>
 
 <svelte:window {onkeydown} />
 

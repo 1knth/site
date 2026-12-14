@@ -11,7 +11,6 @@
 
   --body-font: 'Inter Tight', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   --mono-font: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, monospace;
-  --pan: 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 
   color-scheme: light dark;
   font-size: 87.5%;
@@ -104,8 +103,6 @@ a[href^='#/projects']::before {
 
 a[href^='https://usestorm.dev']::before {
   background-image: url('/icons/storm.png');
-  /* storm.png keeps the macOS icon grid's transparent margin (12px of 128); zoom past it to match the other icons. */
-  background-size: 123%;
 }
 
 a[href^='https://mitchellh.com']::before {
@@ -138,7 +135,7 @@ p {
   place-items: center;
   position: relative;
   isolation: isolate;
-  transition: transform var(--pan);
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .landing.canvas::before {
@@ -239,15 +236,6 @@ p {
   margin-bottom: 0;
 }
 
-.links {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.5rem 1rem;
-  margin-top: 1.5rem;
-}
-
-/* Narrower than this, the photo squeezes the text column below its 30rem. */
 @media (max-width: 1000px) {
   .landing {
     padding: 1rem 1rem 3rem;
