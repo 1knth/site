@@ -73,17 +73,25 @@
     route = hash
   }
 
-  function onkeydown(event) {
-    if (event.key !== 'Escape' || !projectsOpen) return
+  function back() {
     go(projectSlug ? '#/projects' : '')
+  }
+
+  function onkeydown(event) {
+    if (event.key === 'Escape' && projectsOpen) back()
+  }
+
+  function onclick(event) {
+    if (projectsOpen && !event.target.closest('a, .page, .links')) back()
   }
 
   $effect(() => {
     if (!projectsOpen) return
-    const previous = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
+    const root = document.documentElement
+    const previous = root.style.overflow
+    root.style.overflow = 'hidden'
     return () => {
-      document.body.style.overflow = previous
+      root.style.overflow = previous
     }
   })
 
@@ -98,7 +106,7 @@
   })
 </script>
 
-<svelte:window {onkeydown} />
+<svelte:window {onkeydown} {onclick} />
 
 <main
   class="landing"

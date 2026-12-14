@@ -15,18 +15,17 @@
     style:--accent={project.folder.accent}
     transition:fade={{ duration: 250 }}
   >
-    <nav class="bar">
-      <button class="back" onclick={() => go('#/projects')}>← projects</button>
-      <button class="close" onclick={() => go('#/projects')} aria-label="close project">esc</button>
-    </nav>
     {#key project.slug}
       <div class="content" in:fade={{ duration: 250 }}>
         <header class="hero">
-          {#if project.icon}
-            <img class="mark" src={project.icon} alt="" />
-          {/if}
+          <button class="back" onclick={() => go('#/projects')}>← go back</button>
           <p class="path">~/projects/{project.folder.name}/{project.slug}</p>
-          <h2>{project.name}</h2>
+          <div class="title">
+            {#if project.icon}
+              <img class="mark" src={project.icon} alt="" />
+            {/if}
+            <h2>{project.name}</h2>
+          </div>
           <p class="tagline">{project.tagline}</p>
           <div class="actions">
             {#each project.links as link (link.href)}
@@ -74,34 +73,24 @@
   }
 
   .content {
-    padding: 0 0 4rem;
-  }
-
-  .bar {
-    display: flex;
-    justify-content: flex-end;
-    padding: 1.25rem 0;
-    font-family: var(--mono-font);
-    font-size: 0.85rem;
-  }
-
-  button {
-    font: inherit;
-    color: var(--darkgray);
-    background: none;
-    border: 0;
-    padding: 0;
-    cursor: pointer;
-  }
-
-  button:hover,
-  button:focus-visible {
-    color: var(--dark);
+    padding: 1.5rem 0 4rem;
   }
 
   .back {
-    display: none;
-    margin-right: auto;
+    display: block;
+    margin: 0 0 1rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    font-family: var(--mono-font);
+    font-size: 0.85rem;
+    color: var(--darkgray);
+    cursor: pointer;
+  }
+
+  .back:hover,
+  .back:focus-visible {
+    color: var(--dark);
   }
 
   .hero {
@@ -116,12 +105,18 @@
     border-top: 1px solid var(--lightgray);
   }
 
+  .title {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+  }
+
   .mark {
     display: block;
-    width: 4.5rem;
-    height: 4.5rem;
-    border-radius: 1rem;
-    margin-bottom: 1.75rem;
+    width: 0.73em;
+    height: 0.73em;
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    object-fit: contain;
   }
 
   .path {
@@ -233,14 +228,6 @@
   }
 
   @media (max-width: 1000px) {
-    .back {
-      display: inline-block;
-    }
-
-    .close {
-      display: none;
-    }
-
     .content {
       padding-bottom: 3rem;
     }
