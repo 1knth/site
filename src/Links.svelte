@@ -1,8 +1,34 @@
-<ul class="links">
-	<li><a href="https://open.spotify.com/user/31q3fbmkgoh52x3k7ku2tvrrmqwq" target="_blank">
-		listening to
-	</a></li>
-	<li><a href="https://github.com/1knth" target="_blank">
-		working on
-	</a></li>
-</ul>
+<script>
+  import Tree from './Tree.svelte'
+  import { fade } from 'svelte/transition'
+  import { grow } from './tree.svelte.js'
+
+  let { expanded, slug, go, drop = $bindable() } = $props()
+
+  function toggle(event) {
+    event.preventDefault()
+    go(expanded ? '' : '#/projects')
+  }
+</script>
+
+<nav class="links" aria-label="more">
+  <a href="#/projects" aria-expanded={expanded} onclick={toggle}>projects</a>
+  {#if expanded}
+    <div class="drop" bind:this={drop} in:grow out:fade={{ duration: 250 }}>
+      <Tree {slug} {go} />
+    </div>
+  {/if}
+</nav>
+
+<style>
+  .links {
+    position: relative;
+  }
+
+  .drop {
+    position: absolute;
+    top: 100%;
+    left: 0.05rem;
+    padding-top: 0.2rem;
+  }
+</style>
