@@ -29,27 +29,35 @@
       const tree = offset(drop)
       const origin = offset(landing)
       const room = innerHeight - drop.offsetHeight
-      const y = tree.y - scrollY + (room > 4 * rem ? -room / 2 : -2 * rem)
+      const centered = tree.y - scrollY + (room > 4 * rem ? -room / 2 : -2 * rem)
       if (!project) {
-        camera = { x: 0, y }
+        camera = { x: 0, y: centered }
         return
       }
-      const wide = innerWidth > 760
-      const side = wide ? innerWidth * 0.06 : innerWidth * 0.05
-      const edge = wide ? innerHeight * 0.06 : innerHeight * 0.04
       const copy = drop.closest('.copy')
       const photo = landing.querySelector('.photo')
       const photoRight = offset(photo).x + photo.offsetWidth
       const copyLeft = offset(copy).x
-      const beside = photoRight <= copyLeft
-      const pageLeft = copyLeft + copy.offsetWidth + (beside ? 3 : 4) * rem
-      const minWidth = Math.min((beside ? 24 : 40) * rem, innerWidth - 2 * side)
-      const anchor = beside ? photoRight - innerWidth * 0.06 : tree.x - 2 * rem
-      const x = wide ? Math.max(anchor, pageLeft + minWidth + side - innerWidth) : pageLeft - side
-      camera = { x, y }
+      if (photoRight > copyLeft) {
+        const peek = innerHeight * 0.16
+        const pageTop = tree.y + drop.offsetHeight + 2 * rem
+        camera = { x: 0, y: pageTop - scrollY - peek }
+        frame = {
+          left: copyLeft - origin.x,
+          top: pageTop - origin.y,
+          width: copy.offsetWidth,
+          height: innerHeight - peek - rem,
+        }
+        return
+      }
+      const side = innerWidth * 0.06
+      const edge = innerHeight * 0.06
+      const pageLeft = copyLeft + copy.offsetWidth + 3 * rem
+      const x = Math.max(photoRight - side, pageLeft + 24 * rem + side - innerWidth)
+      camera = { x, y: centered }
       frame = {
         left: pageLeft - origin.x,
-        top: scrollY + y + edge - origin.y,
+        top: scrollY + centered + edge - origin.y,
         width: innerWidth - side - (pageLeft - x),
         height: innerHeight - 2 * edge,
       }

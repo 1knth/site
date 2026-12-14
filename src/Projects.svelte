@@ -67,7 +67,10 @@
     overflow: auto;
     scrollbar-width: none;
     container-type: inline-size;
-    mask-image: linear-gradient(transparent, #000 2.5rem, #000 calc(100% - 2.5rem), transparent);
+    mask-image: linear-gradient(
+      rgb(0 0 0 / 0), rgb(0 0 0 / 0.1) 0.15rem, rgb(0 0 0 / 0.35) 0.35rem, rgb(0 0 0 / 0.65) 0.6rem, rgb(0 0 0 / 0.9) 0.85rem, #000 1rem,
+      #000 calc(100% - 1rem), rgb(0 0 0 / 0.9) calc(100% - 0.85rem), rgb(0 0 0 / 0.65) calc(100% - 0.6rem), rgb(0 0 0 / 0.35) calc(100% - 0.35rem), rgb(0 0 0 / 0.1) calc(100% - 0.15rem), rgb(0 0 0 / 0)
+    );
   }
 
   .content {
@@ -229,7 +232,7 @@
     }
   }
 
-  @media (max-width: 760px) {
+  @media (max-width: 1000px) {
     .back {
       display: inline-block;
     }
@@ -240,11 +243,6 @@
 
     .content {
       padding-bottom: 3rem;
-    }
-
-    .body {
-      grid-template-columns: 1fr;
-      gap: 1.5rem;
     }
   }
 </style>
